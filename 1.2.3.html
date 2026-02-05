@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SVG Drawing Tool</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+  }
+  svg {
+    width: 80vw;
+    height: 50vh;
+    border: 2px dashed #2eec5d;
+    background: #c7bebe;
+  }
+</style>
+</head>
+<body>
+
+<h3>SVG Drawing Tool</h3>
+
+<div class="toolbar">
+  <input type="color" id="colorPicker" value="#1e90ff">
+  <button onclick="undo()">Undo</button>
+  <span id="count">Circles drawn: 0</span>
+</div>
+
+<svg id="svgCanvas"></svg>
+
+<script>
+  const svg = document.getElementById("svgCanvas");
+  const colorPicker = document.getElementById("colorPicker");
+  const countText = document.getElementById("count");
+  let shapes = [];
+
+  svg.addEventListener("click", (e) => {
+    const rect = svg.getBoundingClientRect();
+    const cx = e.clientX - rect.left;
+    const cy = e.clientY - rect.top;
+
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    circle.setAttribute("cx", cx);
+    circle.setAttribute("cy", cy);
+    circle.setAttribute("r", 8);
+    circle.setAttribute("fill", colorPicker.value);
+
+    svg.appendChild(circle);
+    shapes.push(circle);
+    updateCount();
+  });
+
+  function undo() {
+    const last = shapes.pop();
+    if (last) svg.removeChild(last);
+    updateCount();
+  }
+
+  function updateCount() {
+    countText.textContent = `Circles drawn: ${shapes.length}`;
+  }
+</script>
+
+</body>
+</html>

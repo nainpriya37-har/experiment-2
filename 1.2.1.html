@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Live Character Counter</title>
+
+<style>
+  body {
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+  }
+
+  .container {
+    width: 90%;
+    max-width: 500px;
+  }
+
+  textarea {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: white;
+    resize: none;
+    outline: none;
+  }
+
+  textarea:focus {
+    border-color: #38bdf8;
+  }
+
+  .counter {
+    text-align: right;
+    margin-top: 5px;
+    font-size: 14px;
+    color: #94a3b8;
+  }
+
+  .counter.warning {
+    color: #facc15;
+  }
+
+  .counter.limit {
+    color: #ef4444;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <textarea id="message" maxlength="150" placeholder="Type your message..."></textarea>
+  <div id="counter" class="counter">0 / 150</div>
+</div>
+
+<script>
+  const textarea = document.getElementById("message");
+  const counter = document.getElementById("counter");
+  const maxLength = 150;
+
+  textarea.addEventListener("input", () => {
+    const length = textarea.value.length;
+    counter.textContent = `${length} / ${maxLength}`;
+
+    counter.classList.remove("warning", "limit");
+
+    if (length > 120 && length < maxLength) {
+      counter.classList.add("warning");
+    }
+
+    if (length === maxLength) {
+      counter.classList.add("limit");
+    }
+  });
+</script>
+
+</body>
+</html>
